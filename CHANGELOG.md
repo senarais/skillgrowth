@@ -20,6 +20,11 @@ commit as the change, moved into a dated section when a release is cut).
   which fails the PR if it adds or upgrades a dependency with a known
   vulnerability. An empty `.github/CODEOWNERS` is added as a placeholder.
 
+### Changed
+
+- Add unit tests for API error and extraction warning toasts, including
+  the Settings link.
+
 ## [0.8.1] - 2026-12-27
 
 ### Security
