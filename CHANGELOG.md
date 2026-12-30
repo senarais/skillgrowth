@@ -11,6 +11,8 @@ commit as the change, moved into a dated section when a release is cut).
 
 ### Added
 
+- Filter bookmarks by title, URL or memo as you type.
+
 - Export skill names and categories from the Skills page as a CSV file
   that can be imported into another skillgrowth instance. Cells that a
   spreadsheet would read as a formula (starting with `=`, `+`, `-`, `@`)

@@ -1,6 +1,6 @@
 <script setup>
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { api, NetworkError } from '../api'
@@ -11,6 +11,14 @@ const { t } = useI18n()
 const { busy: saving, run } = useBusy()
 const bookmarks = ref([])
 const loading = ref(true)
+const filter = ref('')
+const filteredBookmarks = computed(() => {
+  const query = filter.value.trim().toLowerCase()
+  if (!query) return bookmarks.value
+  return bookmarks.value.filter((row) =>
+    [row.title, row.url, row.memo].some((field) => (field || '').toLowerCase().includes(query)),
+  )
+})
 const dialog = ref(false)
 const form = reactive({ url: '', title: '', memo: '' })
 const editingId = ref(null)
@@ -93,7 +101,15 @@ async function remove(id) {
     </div>
   </div>
 
-  <el-table :data="bookmarks" v-loading="loading" style="width: 100%">
+  <el-input
+    v-model="filter"
+    :aria-label="t('bookmarks.filterPlaceholder')"
+    :placeholder="t('bookmarks.filterPlaceholder')"
+    clearable
+    class="bookmark-filter"
+  />
+
+  <el-table :data="filteredBookmarks" v-loading="loading" style="width: 100%">
     <el-table-column :label="t('bookmarks.columnTitle')" min-width="200">
       <template #default="{ row }">
         <a :href="row.url" target="_blank" rel="noopener noreferrer">{{ row.title }}</a>
@@ -112,6 +128,7 @@ async function remove(id) {
   </el-table>
 
   <el-empty v-if="!loading && bookmarks.length === 0" :description="t('bookmarks.noEntries')" />
+  <el-empty v-else-if="!loading && filteredBookmarks.length === 0" :description="t('bookmarks.noMatches')" />
 
   <el-dialog v-model="dialog" :title="editingId ? t('bookmarks.edit') : t('bookmarks.add')" width="420px">
     <el-form :model="form" label-position="top">
@@ -138,6 +155,11 @@ async function remove(id) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.bookmark-filter {
+  max-width: 28rem;
+  margin-bottom: 1rem;
 }
 
 .header-actions {

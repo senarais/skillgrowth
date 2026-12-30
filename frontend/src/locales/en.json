@@ -349,6 +349,8 @@
     "updated": "Bookmark updated",
     "confirmDelete": "Delete this bookmark?",
     "noEntries": "No bookmarks yet",
+    "filterPlaceholder": "Filter by title, URL or memo",
+    "noMatches": "No matching bookmarks",
     "columnTitle": "Title",
     "columnMemo": "Memo",
     "urlLabel": "URL",

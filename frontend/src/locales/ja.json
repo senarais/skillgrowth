@@ -349,6 +349,8 @@
     "updated": "ブックマークを更新しました",
     "confirmDelete": "このブックマークを削除しますか？",
     "noEntries": "まだブックマークがありません",
+    "filterPlaceholder": "タイトル・URL・メモで絞り込む",
+    "noMatches": "一致するブックマークはありません",
     "columnTitle": "タイトル",
     "columnMemo": "メモ",
     "urlLabel": "URL",

@@ -163,6 +163,8 @@ a blog post, anything worth not losing track of.
 - **Add / edit** — URL, a manually entered title (no automatic fetching
   of the page's title), and an optional free-text memo.
 - **List** — newest first; the title links out to the URL in a new tab.
+- **Filter** — type any part of the title, URL or memo to narrow the list
+  (case-insensitive); clear the filter to see all bookmarks again.
 - **Delete** — removes the bookmark. There's no evidence/LLM involvement
   anywhere in this feature — it's just a fact you're recording, the same
   as the profile links on the Profile page.
