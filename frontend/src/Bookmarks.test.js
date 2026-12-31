@@ -71,6 +71,14 @@ describe('bookmark filtering', () => {
     expect(wrapper.text()).toContain('一致するブックマークはありません')
   })
 
+  it('shows the translated filter label and no-match message in Simplified Chinese', async () => {
+    i18n.global.locale.value = 'zh-CN'
+    await open()
+    const input = wrapper.get('input[aria-label="按标题、URL 或备注筛选"]')
+    await input.setValue('not found')
+    expect(wrapper.text()).toContain('没有匹配的收藏')
+  })
+
   it('keeps the original empty state for an empty bookmark list', async () => {
     getBookmarks.mockResolvedValue([])
     await open()

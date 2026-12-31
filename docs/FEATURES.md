@@ -475,7 +475,10 @@ activity, not from this page):
   **agent** picker next to it switches the consultant's persona to one
   provided by an extension (see Extensions below) — e.g. a tech lead
   mentor or a job change advisor — also per conversation and shown as a
-  tag; left empty, it's the standard career consultant.
+  tag; left empty, it's the standard career consultant. A **Download as
+  Markdown** button on a conversation's page saves the whole conversation
+  — its title, then each message with who sent it and when — as a `.md`
+  file, built in the browser from what's already on screen.
 - **Growth guidance** — for any career path goal you've written on the
   Dashboard, the LLM suggests what to develop next given your current
   skills. Only calls the LLM for goals that actually have text; if none
@@ -541,7 +544,7 @@ Split into five tabs — Appearance, LLM Connection, Data Management,
 Extensions, and About — since the flat list of cards this used to be had grown long
 enough to be hard to scan.
 
-- **Appearance** — language (English/Japanese; until you pick one, it follows
+- **Appearance** — language (English/Japanese/Simplified Chinese; until you pick one, it follows
   the browser's language), theme (System/Light/Dark),
   and an accent color picked from the app's 8-hue palette. All three are
   instant, client-side only (`localStorage`), and independent of each

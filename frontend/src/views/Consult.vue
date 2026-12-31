@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { api } from '../api'
+import { consultToMarkdown } from '../consultMarkdown'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -74,6 +75,20 @@ async function send() {
   }
 }
 
+function exportMarkdown() {
+  const md = consultToMarkdown(session.value?.title || t('ai.consultUntitled'), messages.value, {
+    you: t('ai.consultExportYou'),
+    consultant: t('ai.consultExportConsultant'),
+    formatDateTime,
+  })
+  const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `consult-${sessionId}.md`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 async function removeSession() {
   await ElMessageBox.confirm(t('ai.consultConfirmDelete'), t('profile.confirm'))
   await api.deleteConsultSession(sessionId)
@@ -122,6 +137,9 @@ async function removeSession() {
     </div>
   </el-card>
 
+  <el-button :disabled="messages.length === 0" @click="exportMarkdown" class="consult-delete-btn">
+    {{ t('ai.consultExport') }}
+  </el-button>
   <el-button text type="danger" @click="removeSession" class="consult-delete-btn">
     {{ t('ai.consultDeleteSession') }}
   </el-button>
