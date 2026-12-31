@@ -2,7 +2,7 @@
 
 ## Stack
 
-- **Backend**: FastAPI + SQLModel (SQLite), Python 3.12. Talks to an
+- **Backend**: FastAPI + SQLModel (SQLite), Python 3.14. Talks to an
   OpenAI-compatible chat completions endpoint via the `openai` SDK.
   FastAPI's generated API reference is served at `/docs` (Swagger UI) and
   `/openapi.json` — the authoritative list of every endpoint and its
