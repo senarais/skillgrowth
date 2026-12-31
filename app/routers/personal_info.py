@@ -53,16 +53,16 @@ def update_personal_info(payload: PersonalInfoIn, session: Session = Depends(get
 @router.post("/photo")
 def upload_personal_info_photo(file: UploadFile = File(...), session: Session = Depends(get_session)) -> PersonalInfo:
     data = read_upload(file)
+    ext = Path(file.filename or "").suffix.lower() or ".jpg"
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail=f"Unsupported image type: {ext}")
+
     info = session.get(PersonalInfo, 1)
     if info is None:
         info = PersonalInfo(id=1)
 
     if info.photo_path:
         Path(info.photo_path).unlink(missing_ok=True)
-
-    ext = Path(file.filename or "").suffix.lower() or ".jpg"
-    if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(status_code=400, detail=f"Unsupported image type: {ext}")
     dest = PERSONAL_INFO_DIR / f"{uuid.uuid4()}{ext}"
     dest.write_bytes(data)
 

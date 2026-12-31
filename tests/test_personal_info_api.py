@@ -53,6 +53,14 @@ def test_upload_photo_rejects_unsupported_extension(client):
     assert client.get("/api/personal-info").json()["photo_path"] is None
 
 
+def test_upload_photo_unsupported_extension_keeps_existing_photo(client):
+    client.post("/api/personal-info/photo", files={"file": ("photo.jpg", b"fake-image-bytes", "image/jpeg")})
+
+    resp = client.post("/api/personal-info/photo", files={"file": ("photo.svg", b"<svg></svg>", "image/svg+xml")})
+    assert resp.status_code == 400
+    assert client.get("/api/personal-info/photo").content == b"fake-image-bytes"
+
+
 def test_get_photo_missing_returns_404(client):
     resp = client.get("/api/personal-info/photo")
     assert resp.status_code == 404

@@ -19,6 +19,8 @@ commit as the change, moved into a dated section when a release is cut).
 
 - Cancelling or closing a confirmation dialog no longer leaves an
   unhandled promise rejection in the browser console. (#113)
+- Uploading a personal-info photo with an unsupported file type no longer
+  deletes the existing photo. (#124)
 
 ### Security
 
