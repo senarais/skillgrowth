@@ -13,7 +13,7 @@
 [![Self-hosted](https://img.shields.io/badge/self--hosted-your%20data%2C%20your%20server-4c1)](#quick-start)
 [![LLM](https://img.shields.io/badge/LLM-any%20OpenAI--compatible%20%28optional%29-8A2BE2)](#example-llm-configurations)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)](docs/FEATURES.md)
-[![Languages](https://img.shields.io/badge/UI-English%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-blue)](README.ja.md)
+[![Languages](https://img.shields.io/badge/UI-English%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](README.ja.md)
 <br>
 ![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
