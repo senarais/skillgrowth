@@ -178,7 +178,7 @@ a blog post, anything worth not losing track of.
 - **Sort** by clicking a column header (Skill, Category, Proficiency,
   Experience, Activity, First seen, Last seen) — once for ascending, again
   for descending. Skills with no proficiency or experience set collect at
-  one end.
+  one end, separately from skills with zero recorded years of experience.
 - **Add a skill directly** by name/category, for skills you know you have
   but haven't produced activity for yet.
 - **Import CSV** — bulk-add skills from a UTF-8 `name,category` CSV file

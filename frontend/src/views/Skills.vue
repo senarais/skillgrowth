@@ -212,7 +212,7 @@ async function exportCsv() {
     </div>
   </div>
 
-  <!-- Unset proficiency/experience sort as 0, so they collect at one end instead of breaking the order. -->
+  <!-- Proficiency starts at 1, while recorded experience may be 0. Keep missing values below all recorded values. -->
   <el-table :data="skills" v-loading="loading" row-key="id" :row-class-name="rowClassName" style="width: 100%">
     <el-table-column :label="t('skills.columnSkill')" prop="name" sortable min-width="200">
       <template #default="{ row }">
@@ -233,7 +233,7 @@ async function exportCsv() {
         </el-tooltip>
       </template>
     </el-table-column>
-    <el-table-column :label="t('skills.columnExperience')" sortable :sort-by="(row) => row.experience_years ?? 0" width="120" class-name="nowrap-col" label-class-name="nowrap-col">
+    <el-table-column :label="t('skills.columnExperience')" sortable :sort-by="(row) => row.experience_years ?? -1" width="120" class-name="nowrap-col" label-class-name="nowrap-col">
       <template #default="{ row }">{{ formatExperience(row.experience_years) }}</template>
     </el-table-column>
     <el-table-column :label="t('skills.columnEvidence')" prop="evidence_count" sortable width="90">

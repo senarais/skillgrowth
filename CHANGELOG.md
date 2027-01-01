@@ -25,6 +25,8 @@ commit as the change, moved into a dated section when a release is cut).
 
 ### Fixed
 
+- Keep missing experience separate from zero recorded years when sorting
+  the Skills table. (#109)
 - Cancelling or closing a confirmation dialog no longer leaves an
   unhandled promise rejection in the browser console. (#113)
 - Uploading a personal-info photo with an unsupported file type no longer
