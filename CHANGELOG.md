@@ -20,6 +20,8 @@ commit as the change, moved into a dated section when a release is cut).
 - CI now runs the backend checks on Python 3.14, matching the
   `python:3.14-slim` runtime image; the README badge and architecture
   docs now say 3.14 instead of 3.12.
+- Routine Dependabot dependency bumps (ruff, pymupdf, element-plus,
+  vue-router, @vitejs/plugin-vue, node build image digest).
 
 ### Fixed
 
